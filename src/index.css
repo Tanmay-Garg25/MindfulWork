@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Mental Health Wellness Design System - Calming pastel palette */
+
+@layer base {
+  :root {
+    /* Calming blue-green wellness palette */
+    --background: 180 30% 97%;
+    --foreground: 200 20% 20%;
+
+    --card: 180 40% 99%;
+    --card-foreground: 200 20% 20%;
+
+    --popover: 180 40% 99%;
+    --popover-foreground: 200 20% 20%;
+
+    --primary: 175 50% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 160 40% 88%;
+    --secondary-foreground: 200 20% 20%;
+
+    --muted: 180 30% 94%;
+    --muted-foreground: 200 15% 45%;
+
+    --accent: 200 60% 85%;
+    --accent-foreground: 200 20% 20%;
+
+    --destructive: 0 70% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 180 25% 88%;
+    --input: 180 25% 88%;
+    --ring: 175 50% 45%;
+
+    --radius: 0.75rem;
+
+    /* Custom wellness tokens */
+    --calm-blue: 200 70% 65%;
+    --soft-green: 160 50% 60%;
+    --pastel-lavender: 260 40% 80%;
+    --warm-peach: 25 85% 80%;
+    
+    /* Gradients */
+    --gradient-calm: linear-gradient(135deg, hsl(175 50% 45% / 0.1), hsl(200 70% 65% / 0.15));
+    --gradient-hero: linear-gradient(to bottom, hsl(180 30% 97%), hsl(175 40% 92%));
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px hsl(175 50% 45% / 0.08);
+    --shadow-card: 0 2px 12px hsl(200 20% 20% / 0.06);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 200 25% 10%;
+    --foreground: 180 20% 95%;
+
+    --card: 200 25% 12%;
+    --card-foreground: 180 20% 95%;
+
+    --popover: 200 25% 12%;
+    --popover-foreground: 180 20% 95%;
+
+    --primary: 175 50% 55%;
+    --primary-foreground: 200 25% 10%;
+
+    --secondary: 200 20% 18%;
+    --secondary-foreground: 180 20% 95%;
+
+    --muted: 200 20% 16%;
+    --muted-foreground: 180 15% 60%;
+
+    --accent: 200 30% 22%;
+    --accent-foreground: 180 20% 95%;
+
+    --destructive: 0 60% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 20% 20%;
+    --input: 200 20% 20%;
+    --ring: 175 50% 55%;
+
+    --calm-blue: 200 60% 55%;
+    --soft-green: 160 45% 50%;
+    --pastel-lavender: 260 35% 65%;
+    --warm-peach: 25 75% 65%;
+    
+    --gradient-calm: linear-gradient(135deg, hsl(175 50% 55% / 0.15), hsl(200 60% 55% / 0.2));
+    --gradient-hero: linear-gradient(to bottom, hsl(200 25% 10%), hsl(200 25% 14%));
+    
+    --shadow-soft: 0 4px 20px hsl(0 0% 0% / 0.3);
+    --shadow-card: 0 2px 12px hsl(0 0% 0% / 0.2);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold;
+    line-height: 1.3;
+  }
+
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl;
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl;
+  }
+
+  h3 {
+    @apply text-2xl md:text-3xl;
+  }
+
+  h4 {
+    @apply text-xl md:text-2xl;
+  }
+}
+
+@layer utilities {
+  .calm-gradient {
+    background: var(--gradient-calm);
+  }
+  
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+  
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  .scroll-smooth {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-breathe {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+/* Skip to content link for accessibility */
+.skip-link {
+  @apply sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-lg;
+}
